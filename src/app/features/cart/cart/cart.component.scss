@@ -1,0 +1,156 @@
+.page-title {
+  margin: 0 0 24px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 28px;
+  align-items: start;
+
+  @media (max-width: 800px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding: 12px;
+  background: #f4f6fa;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+
+  img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    background: #e9edf5;
+    border-radius: 8px;
+  }
+}
+
+.info {
+  flex: 1;
+}
+
+.name {
+  margin: 0 0 4px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.item-price {
+  margin: 0;
+  color: #6b7280;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  button {
+    width: 30px;
+    height: 30px;
+    background: #ffffff;
+    border: 1px solid #cbd2de;
+    border-radius: 8px;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
+  span {
+    min-width: 20px;
+    text-align: center;
+    font-weight: 600;
+  }
+}
+
+.remove {
+  background: none;
+  border: 0;
+  color: #dd0031;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clear {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: #6b7280;
+  cursor: pointer;
+
+  &:hover {
+    color: #dd0031;
+  }
+}
+
+.summary {
+  padding: 20px;
+  background: #f4f6fa;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: 20px;
+  }
+
+  hr {
+    margin: 14px 0;
+    border-color: #d5dae4;
+  }
+
+  .red-btn {
+    margin-top: 12px;
+  }
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: #374151;
+}
+
+.total {
+  font-size: 18px;
+  font-weight: 700;
+
+  span:last-child {
+    color: #dd0031;
+  }
+}
+
+.red-btn {
+  display: block;
+  padding: 12px 28px;
+  background: #dd0031;
+  color: #ffffff;
+  border-radius: 10px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.empty {
+  padding: 70px 0;
+  text-align: center;
+  color: #6b7280;
+
+  .red-btn {
+    display: inline-block;
+    margin-top: 8px;
+  }
+}

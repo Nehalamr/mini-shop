@@ -1,0 +1,32 @@
+.app-navbar {
+  --bs-navbar-color: rgba(255, 255, 255, 0.75);
+  --bs-navbar-hover-color: #ffffff;
+  --bs-navbar-active-color: #ffffff;
+  --bs-navbar-padding-x: 2rem;
+
+  background: #111827;
+  min-height: 76px;
+}
+
+.navbar-brand {
+  color: #ffffff;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.nav-link {
+  font-size: 1.1rem;
+  font-weight: 500;
+  padding: 0.75rem 1rem;
+}
+
+.logout-btn {
+  background: none;
+  border: 0;
+}
+
+.cart-badge {
+  background: #dd0031;
+  color: #ffffff;
+  font-weight: 600;
+}

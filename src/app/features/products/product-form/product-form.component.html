@@ -1,1 +1,79 @@
-<p>product-form works!</p>
+<h1 class="page-title">Add product</h1>
+
+<form class="form" [formGroup]="form" (ngSubmit)="save()">
+  <div class="row-2">
+    <div class="field">
+      <label for="title">Title *</label>
+      <input #titleInput id="title" type="text" formControlName="title" />
+      @if (hasError('title', 'required')) {
+        <p class="error">Title is required</p>
+      }
+      @if (hasError('title', 'minlength')) {
+        <p class="error">Title must be at least 3 characters</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="category">Category *</label>
+      <select id="category" formControlName="category">
+        <option value="">Select category</option>
+        @for (c of categories(); track c) {
+          <option [value]="c">{{ c }}</option>
+        }
+      </select>
+      @if (hasError('category', 'required')) {
+        <p class="error">Select a category</p>
+      }
+    </div>
+  </div>
+
+  <div class="row-2">
+    <div class="field">
+      <label for="price">Price *</label>
+      <input id="price" type="number" formControlName="price" />
+      @if (hasError('price', 'required')) {
+        <p class="error">Price is required</p>
+      }
+      @if (hasError('price', 'positivePrice')) {
+        <p class="error">Price must be greater than 0</p>
+      }
+      @if (hasError('price', 'max')) {
+        <p class="error">Price can't be more than 100000</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="stock">Stock *</label>
+      <input id="stock" type="number" formControlName="stock" />
+      @if (hasError('stock', 'required')) {
+        <p class="error">Stock is required</p>
+      }
+      @if (hasError('stock', 'min')) {
+        <p class="error">Stock can't be negative</p>
+      }
+      @if (hasError('stock', 'max')) {
+        <p class="error">Stock can't be more than 10000</p>
+      }
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="description">Description (min 20 chars) *</label>
+    <textarea id="description" formControlName="description"></textarea>
+    @if (hasError('description', 'required')) {
+      <p class="error">Description is required</p>
+    }
+    @if (hasError('description', 'minlength')) {
+      <p class="error">Description must be at least 20 characters</p>
+    }
+  </div>
+
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+
+  <div class="actions">
+    <button class="save-btn" type="submit" [disabled]="form.invalid || saving()">Save product</button>
+    <a class="cancel-btn" routerLink="/products">Cancel</a>
+  </div>
+</form>

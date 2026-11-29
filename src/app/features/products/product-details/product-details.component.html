@@ -1,1 +1,58 @@
-<p>product-details works!</p>
+<a class="back" routerLink="/products">&lt; Back to products</a>
+
+@if (loading()) {
+  <app-loader />
+}
+
+@if (error()) {
+  <div class="message">
+    <p class="error">Could not load the product</p>
+    <button class="red-btn" type="button" (click)="loadProduct()">Retry</button>
+  </div>
+}
+
+@if (product(); as p) {
+  <div class="details">
+    <div>
+      <div class="main-image">
+        <img [src]="selectedImage()" [alt]="p.title" />
+      </div>
+
+      <div class="thumbs">
+        @for (image of p.images; track image) {
+          <button type="button" [class.active]="image === selectedImage()" (click)="selectImage(image)">
+            <img [src]="image" [alt]="p.title" />
+          </button>
+        }
+      </div>
+    </div>
+
+    <div>
+      <p class="category">{{ p.category }}</p>
+      <h1 class="title">{{ p.title }}</h1>
+      <p class="rating" appHighlight>{{ stars(p.rating) }} {{ p.rating }}</p>
+      <p class="price">{{ p.price | currency }}</p>
+
+      @switch (stockStatus()) {
+        @case ('in') {
+          <span class="badge in">In stock</span>
+        }
+        @case ('low') {
+          <span class="badge low">Low stock</span>
+        }
+        @default {
+          <span class="badge out">Out of stock</span>
+        }
+      }
+
+      <p class="description">{{ p.description }}</p>
+
+      <div class="actions">
+        <button class="red-btn" type="button" [disabled]="p.stock === 0" (click)="addToCart()">
+          Add to cart
+        </button>
+        <a class="edit-btn" [routerLink]="['/products/admin', p.id, 'edit']">Edit</a>
+      </div>
+    </div>
+  </div>
+}

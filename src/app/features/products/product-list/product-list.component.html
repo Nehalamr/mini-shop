@@ -1,1 +1,70 @@
-<p>product-list works!</p>
+<div class="toolbar">
+  <input
+    #searchInput
+    class="search-input"
+    type="text"
+    placeholder="Search products..."
+    (input)="onSearch(searchInput.value)"
+  />
+
+  <select
+    #categorySelect
+    class="category-select"
+    (change)="onCategoryChange(categorySelect.value); searchInput.value = ''"
+  >
+    <option value="">All categories</option>
+    @for (c of categories(); track c) {
+      <option [value]="c">{{ c }}</option>
+    }
+  </select>
+
+  <a class="add-btn" routerLink="/products/admin/new">+ Add product</a>
+</div>
+
+@if (loading()) {
+  <app-loader />
+}
+
+@if (error()) {
+  <div class="message">
+    <p class="error">Could not load products</p>
+    <button class="red-btn" type="button" (click)="loadProducts()">Retry</button>
+  </div>
+}
+
+@if (!loading() && !error()) {
+  <div class="grid">
+    @for (product of products(); track product.id) {
+      <div class="product">
+        <a class="product-link" [routerLink]="['/products', product.id]">
+          <div class="image-box">
+            @if (product.discountPercentage > 0) {
+              <span class="discount">-{{ product.discountPercentage | number: '1.0-0' }}%</span>
+            }
+            <img [src]="product.thumbnail" [alt]="product.title" />
+          </div>
+
+          <h3>{{ product.title }}</h3>
+        </a>
+
+        <p class="price">{{ product.price | currency }}</p>
+
+        <button class="red-btn" type="button" (click)="addToCart(product)">Add to cart</button>
+      </div>
+    } @empty {
+      <p class="message">No products found</p>
+    }
+  </div>
+
+  <div class="pagination">
+    <button type="button" (click)="goToPage(page() - 1)" [disabled]="page() === 1">&lt;</button>
+
+    @for (p of pages(); track p) {
+      <button type="button" [class.active]="p === page()" (click)="goToPage(p)">{{ p }}</button>
+    }
+
+    <button type="button" (click)="goToPage(page() + 1)" [disabled]="page() === totalPages()">
+      &gt;
+    </button>
+  </div>
+}

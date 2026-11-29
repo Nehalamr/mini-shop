@@ -1,1 +1,81 @@
-<p>checkout works!</p>
+<h1 class="page-title">Checkout</h1>
+
+@if (success()) {
+  <div class="success">Order placed successfully! Redirecting to products...</div>
+} @else {
+  <form class="form" #checkoutForm="ngForm" (ngSubmit)="placeOrder(checkoutForm)">
+    <div class="row-2">
+      <div class="field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" [(ngModel)]="order.name" #nameCtrl="ngModel" required />
+        @if (nameCtrl.touched && nameCtrl.hasError('required')) {
+          <p class="error">Full name is required</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" [(ngModel)]="order.email" #emailCtrl="ngModel" required email />
+        @if (emailCtrl.touched && emailCtrl.hasError('required')) {
+          <p class="error">Email is required</p>
+        }
+        @if (emailCtrl.touched && emailCtrl.hasError('email')) {
+          <p class="error">Enter a valid email</p>
+        }
+      </div>
+    </div>
+
+    <div class="row-2">
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input
+          id="phone"
+          name="phone"
+          type="text"
+          [(ngModel)]="order.phone"
+          #phoneCtrl="ngModel"
+          required
+          pattern="^[0-9]{10,15}$"
+        />
+        @if (phoneCtrl.touched && phoneCtrl.hasError('required')) {
+          <p class="error">Phone is required</p>
+        }
+        @if (phoneCtrl.touched && phoneCtrl.hasError('pattern')) {
+          <p class="error">Phone must be 10 to 15 digits</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="city">City</label>
+        <input id="city" name="city" type="text" [(ngModel)]="order.city" #cityCtrl="ngModel" required />
+        @if (cityCtrl.touched && cityCtrl.hasError('required')) {
+          <p class="error">City is required</p>
+        }
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="address">Address</label>
+      <input id="address" name="address" type="text" [(ngModel)]="order.address" #addressCtrl="ngModel" required />
+      @if (addressCtrl.touched && addressCtrl.hasError('required')) {
+        <p class="error">Address is required</p>
+      }
+    </div>
+
+    <div class="field">
+      <label>Payment</label>
+      <div class="payment">
+        <label class="radio">
+          <input type="radio" name="payment" value="cash" [(ngModel)]="order.payment" />
+          Cash on delivery
+        </label>
+        <label class="radio">
+          <input type="radio" name="payment" value="card" [(ngModel)]="order.payment" />
+          Card
+        </label>
+      </div>
+    </div>
+
+    <button class="place-btn" type="submit" [disabled]="checkoutForm.invalid">Place order</button>
+  </form>
+}
