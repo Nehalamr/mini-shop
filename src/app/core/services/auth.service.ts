@@ -14,7 +14,7 @@ export class AuthService {
   token = signal<string | null>(this.readToken());
   isLoggedIn = computed(() => this.token() !== null);
 
-  login(username: string, password: string) {
+  login(username: string , password: string ) {
     return this.http
       .post<LoginResponse>('https://dummyjson.com/auth/login', { username, password })
       .pipe(tap((res) => this.saveToken(res.accessToken)));
