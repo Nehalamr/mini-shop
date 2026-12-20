@@ -3,12 +3,12 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { ProductService } from '../../../core/services/product.service';
 import { positivePrice } from './price.validator';
-
+import { TextFieldComponent } from '../../../shared/components/text-field/text-field.component';
 type Field = 'title' | 'category' | 'price' | 'stock' | 'description';
 
 @Component({
   selector: 'app-product-form',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, TextFieldComponent],
   templateUrl: './product-form.component.html',
   styleUrl: './product-form.component.scss',
 })
@@ -17,8 +17,7 @@ export class ProductFormComponent implements OnInit, AfterViewInit {
   private productService = inject(ProductService);
   private router = inject(Router);
 
-  titleInput = viewChild<ElementRef<HTMLInputElement>>('titleInput');
-
+  titleField = viewChild<TextFieldComponent>('titleField')
   categories = signal<string[]>([]);
   saving = signal(false);
   errorMessage = signal('');
@@ -39,7 +38,7 @@ export class ProductFormComponent implements OnInit, AfterViewInit {
 
 
   ngAfterViewInit(): void {
-    this.titleInput()?.nativeElement.focus();
+   this.titleField()?.focus();
   }
 
  

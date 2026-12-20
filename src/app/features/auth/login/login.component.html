@@ -5,21 +5,14 @@
 
     <form [formGroup]="form" (ngSubmit)="submit()">
       <div class="field">
-        <label for="username">Username</label>
-        <input id="username" type="text" formControlName="username" autocomplete="username" />
+        <app-text-field label="Username" formControlName="username" />
         @if (form.controls.username.touched && form.controls.username.hasError('required')) {
           <p class="error">Username is required</p>
         }
       </div>
 
       <div class="field">
-        <label for="password">Password</label>
-        <input
-          id="password"
-          type="password"
-          formControlName="password"
-          autocomplete="current-password"
-        />
+        <app-text-field label="Password" type="password" formControlName="password" />
         @if (form.controls.password.touched && form.controls.password.hasError('required')) {
           <p class="error">Password is required</p>
         }

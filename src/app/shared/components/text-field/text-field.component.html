@@ -1,0 +1,11 @@
+<div class="field">
+  <label>{{ label }}</label>
+  <input
+    #box
+    [type]="type"
+    [value]="value()"
+    [disabled]="disabled()"
+    (input)="onInput(box.value)"
+    (blur)="onBlur()"
+  />
+</div>

@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+
+.field {
+  margin-bottom: 18px;
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    color: #6b7280;
+  }
+
+  input {
+    width: 100%;
+    height: 48px;
+    padding: 0 12px;
+    background: #ffffff;
+    border: 1px solid #cbd2de;
+    border-radius: 10px;
+    font-size: 16px;
+
+    &:focus {
+      outline: none;
+      border-color: #dd0031;
+      box-shadow: 0 0 0 3px rgba(221, 0, 49, 0.12);
+    }
+  }
+}

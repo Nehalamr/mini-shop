@@ -2,9 +2,8 @@
 
 <form class="form" [formGroup]="form" (ngSubmit)="save()">
   <div class="row-2">
-    <div class="field">
-      <label for="title">Title *</label>
-      <input #titleInput id="title" type="text" formControlName="title" />
+    <div>
+      <app-text-field #titleField label="Title *" formControlName="title" />
       @if (hasError('title', 'required')) {
         <p class="error">Title is required</p>
       }
@@ -13,6 +12,7 @@
       }
     </div>
 
+    <!-- الـ select زي ما هو -->
     <div class="field">
       <label for="category">Category *</label>
       <select id="category" formControlName="category">
@@ -28,9 +28,8 @@
   </div>
 
   <div class="row-2">
-    <div class="field">
-      <label for="price">Price *</label>
-      <input id="price" type="number" formControlName="price" />
+    <div>
+      <app-text-field label="Price *" type="number" formControlName="price" />
       @if (hasError('price', 'required')) {
         <p class="error">Price is required</p>
       }
@@ -42,9 +41,8 @@
       }
     </div>
 
-    <div class="field">
-      <label for="stock">Stock *</label>
-      <input id="stock" type="number" formControlName="stock" />
+    <div>
+      <app-text-field label="Stock *" type="number" formControlName="stock" />
       @if (hasError('stock', 'required')) {
         <p class="error">Stock is required</p>
       }
@@ -57,6 +55,7 @@
     </div>
   </div>
 
+  <!-- الـ description زي ما هو -->
   <div class="field">
     <label for="description">Description (min 20 chars) *</label>
     <textarea id="description" formControlName="description"></textarea>
